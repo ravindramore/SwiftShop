@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - SwiftShop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛒 SwiftShop - Admin</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Products</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-badge" class="cart-badge">0</span></a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="inventory.html" class="active">Inventory</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="inventory-page">
+            <div class="page-header">
+                <h2>📦 Inventory Management</h2>
+                <p>Monitor and manage product stock levels</p>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div id="low-stock-alerts" class="alerts-section" style="display: none;">
+                <h3>⚠️ Low Stock Alerts</h3>
+                <div id="alerts-container" class="alerts-container">
+                    <!-- Alerts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Inventory Stats -->
+            <div class="inventory-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h4>Total Products</h4>
+                        <p class="stat-value" id="total-products">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h4>Low Stock Items</h4>
+                        <p class="stat-value alert" id="low-stock-count">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-info">
+                        <h4>Out of Stock</h4>
+                        <p class="stat-value danger" id="out-of-stock-count">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h4>Total Stock Value</h4>
+                        <p class="stat-value" id="stock-value">$0.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="inventory-filters">
+                <div class="filter-group">
+                    <label for="stock-filter">Filter by Stock:</label>
+                    <select id="stock-filter">
+                        <option value="all">All Products</option>
+                        <option value="low">Low Stock Only</option>
+                        <option value="out">Out of Stock</option>
+                        <option value="available">In Stock</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="category-filter">Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="search-inventory" placeholder="Search products...">
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="inventory-table-container">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Stock Value</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Update Stock Modal -->
+    <div id="update-stock-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Stock Level</h3>
+                <button class="close-modal" onclick="closeUpdateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="update-stock-form">
+                    <input type="hidden" id="update-product-id">
+                    <div class="form-group">
+                        <label>Product Name:</label>
+                        <p id="update-product-name" class="product-name-display"></p>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Stock:</label>
+                        <p id="current-stock" class="stock-display"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock-action">Action:</label>
+                        <select id="stock-action" required>
+                            <option value="set">Set to specific amount</option>
+                            <option value="add">Add to current stock</option>
+                            <option value="remove">Remove from current stock</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock-amount">Amount:</label>
+                        <input type="number" id="stock-amount" min="0" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="closeUpdateModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth-guard.js"></script>
+    <script>
+        // Protect this page - require admin authentication
+        AuthGuard.protectAdminPage();
+        // Update navigation with user menu
+        AuthGuard.updateNavigation();
+    </script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>

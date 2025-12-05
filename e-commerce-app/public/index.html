@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShop - Shop Now</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛍️ SwiftShop</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Products</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                    <li class="currency-selector">
+                        <label for="currency-select">💱</label>
+                        <select id="currency-select">
+                            <option value="USD">$ USD</option>
+                            <option value="INR">₹ INR</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="catalog">
+            <h2>Product Catalog</h2>
+            
+            <!-- Search and Filters -->
+            <div class="filters-section">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Home">Home</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Office">Office</option>
+                    </select>
+                    
+                    <select id="sort-filter">
+                        <option value="">Sort By</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="rating_desc">Rating: High to Low</option>
+                        <option value="name_asc">Name: A to Z</option>
+                    </select>
+                    
+                    <input type="number" id="min-price" placeholder="Min Price" min="0" step="0.01">
+                    <input type="number" id="max-price" placeholder="Max Price" min="0" step="0.01">
+                    
+                    <button id="apply-filters" class="btn-primary">Apply Filters</button>
+                </div>
+            </div>
+            
+            <!-- Product List -->
+            <div id="product-list" class="product-grid">
+                <p class="loading">Loading products...</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SwiftShop. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="js/currency.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script>
+        // Protect this page - require authentication
+        AuthGuard.protectPage();
+        // Update navigation with user menu
+        AuthGuard.updateNavigation();
+    </script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

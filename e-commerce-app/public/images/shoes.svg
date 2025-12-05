@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#4AE290"/>
+  <text x="50%" y="45%" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">
+    Running Shoes
+  </text>
+  <text x="50%" y="55%" font-family="Arial, sans-serif" font-size="32" fill="rgba(255,255,255,0.8)" text-anchor="middle">
+    Product Image
+  </text>
+  <circle cx="400" cy="280" r="80" fill="rgba(255,255,255,0.3)"/>
+  <rect x="360" y="240" width="80" height="80" rx="10" fill="rgba(255,255,255,0.5)"/>
+</svg>

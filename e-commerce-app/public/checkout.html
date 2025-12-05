@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SwiftShop</title>
+    <link rel="stylesheet" href="css/styles.css">  
+    <script src="js/currency.js"></script>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛍️ SwiftShop</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Products</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                    <li class="currency-selector">
+                        <label for="currency-select">💱</label>
+                        <select id="currency-select">
+                            <option value="USD">$ USD</option>
+                            <option value="INR">₹ INR</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="checkout-container">
+            <div class="checkout-content">
+                <!-- Step 1: Review Cart -->
+                <section id="step-cart" class="checkout-step active">
+                    <h2>Review Your Order</h2>
+                    <div id="checkout-items" class="checkout-items"></div>
+                    <button class="btn btn-primary" onclick="checkoutFlow.goToShipping()">Continue to Shipping</button>
+                    <a href="/cart.html" class="btn btn-secondary">Back to Cart</a>
+                </section>
+
+                <!-- Step 2: Shipping Address -->
+                <section id="step-shipping" class="checkout-step">
+                    <h2>Shipping Address</h2>
+                    <form id="shipping-form" class="checkout-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="addressLine1">Address Line 1 *</label>
+                            <input type="text" id="addressLine1" name="addressLine1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="addressLine2">Address Line 2</label>
+                            <input type="text" id="addressLine2" name="addressLine2">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="state">State *</label>
+                                <input type="text" id="state" name="state" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="postalCode">Postal Code *</label>
+                                <input type="text" id="postalCode" name="postalCode" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" name="country" value="USA" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Continue to Payment</button>
+                        <button type="button" class="btn btn-secondary" onclick="checkoutFlow.goToCart()">Back</button>
+                    </form>
+                </section>
+
+                <!-- Step 3: Payment Information -->
+                <section id="step-payment" class="checkout-step">
+                    <h2>Payment Information</h2>
+                    <div class="payment-info-notice">
+                        <p>🔒 This is a demo application. Payment is simulated - no real charges will be made.</p>
+                    </div>
+                    
+                    <form id="payment-form" class="checkout-form">
+                        <div class="form-group">
+                            <label>Payment Method *</label>
+                            <div class="payment-methods">
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="credit_card" checked>
+                                    <span>💳 Credit Card</span>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="debit_card">
+                                    <span>💳 Debit Card</span>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="paypal">
+                                    <span>🅿️ PayPal</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="card-details" class="card-details">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardName">Name on Card *</label>
+                                <input type="text" id="cardName">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Expiry Date *</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="discountCode">Discount Code (Optional)</label>
+                            <div class="discount-input">
+                                <input type="text" id="discountCode" placeholder="Enter discount code">
+                                <button type="button" class="btn btn-secondary" onclick="checkoutFlow.applyDiscount()">Apply</button>
+                            </div>
+                            <small id="discount-message" class="discount-message"></small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+                        <button type="button" class="btn btn-secondary" onclick="checkoutFlow.goToShipping()">Back</button>
+                    </form>
+                </section>
+
+                <!-- Step 4: Order Confirmation -->
+                <section id="step-confirmation" class="checkout-step">
+                    <div class="order-confirmation">
+                        <div class="confirmation-icon">✅</div>
+                        <h2>Order Placed Successfully!</h2>
+                        <p class="confirmation-message">Thank you for your purchase. Your order has been confirmed.</p>
+                        
+                        <div class="order-details">
+                            <h3>Order Details</h3>
+                            <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+                            <p><strong>Total Amount:</strong> <span id="order-total"></span></p>
+                            <p><strong>Status:</strong> <span class="status-badge" id="order-status">Pending</span></p>
+                        </div>
+                        
+                        <div class="confirmation-actions">
+                            <a href="#" id="view-receipt-btn" class="btn btn-primary" target="_blank">📄 View Receipt</a>
+                            <a href="/orders.html" class="btn btn-secondary">📦 View All Orders</a>
+                            <a href="/" class="btn btn-outline">🛍️ Continue Shopping</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <aside class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="summary-items" class="summary-items"></div>
+                
+                <div class="summary-totals">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="summary-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row" id="discount-row" style="display: none;">
+                        <span>Discount:</span>
+                        <span id="summary-discount" class="discount-amount">-$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (8%):</span>
+                        <span id="summary-tax">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="summary-shipping">$10.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span id="summary-total">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="shipping-note">
+                    <small>🚚 Free shipping on orders over $100</small>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SwiftShop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        // Protect this page - require authentication
+        AuthGuard.protectPage();
+        // Update navigation with user menu
+        AuthGuard.updateNavigation();
+    </script>
+    <script src="/js/checkout.js"></script>
+</body>
+</html>
